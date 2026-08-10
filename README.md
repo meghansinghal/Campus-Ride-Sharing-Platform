@@ -1,117 +1,95 @@
-# A cab aggregator system
+# Campus Ride Sharing Platform
 
-**Project ID:** P14  
-**Course:** UE23CS341A  
-**Academic Year:** 2025  
-**Semester:** 5th Sem  
-**Campus:** RR  
-**Branch:** CSE  
-**Section:** F  
-**Team:** Debuggers
+A full-stack campus ride-sharing platform that connects students looking to **offer or book rides**, making daily campus commuting more convenient, affordable, and collaborative.
 
-## 📋 Project Description
+The platform allows users to create accounts, post rides, discover available rides, book seats, manage their profiles, and track their bookings through a modern web interface.
 
-A OLA/Uber kind of app
+---
 
-This repository contains the source code and documentation for the A cab aggregator system project, developed as part of the UE23CS341A course at PES University.
+## Features
 
-## 🧑‍💻 Development Team (Debuggers)
+### Authentication & User Management
+- User registration and login
+- JWT-based authentication
+- Secure password hashing with bcrypt
+- Protected API routes
+- User profile viewing and editing
+- University email-based accounts
+
+### Ride Management
+- Create and publish rides
+- Browse available rides
+- View detailed ride information
+- Specify:
+  - Starting location
+  - Destination
+  - Departure time
+  - Vehicle type
+  - Available seats
+  - Additional notes
+- View rides posted by the logged-in driver
+- Cancel rides
+- Automatically cancel associated bookings when a ride is cancelled
+
+### Ride Booking
+- Book available rides
+- Select the number of seats required
+- Prevent booking your own ride
+- Prevent duplicate bookings
+- Validate seat availability
+- Automatically update available seats
+- Transaction-based booking to prevent overbooking
+- View previously booked rides
+
+---
+
+## Development Team
 
 - [@meghansinghal](https://github.com/meghansinghal) - Scrum Master
 - [@pes1ug23cs369-ui](https://github.com/pes1ug23cs369-ui) - Developer Team
 - [@Mrunmayi019](https://github.com/Mrunmayi019) - Developer Team
 - [@Krupa-2004-Jadhav](https://github.com/Krupa-2004-Jadhav) - Developer Team
 
-## 👨‍🏫 Teaching Assistant
+---
 
-- [@fl1X12](https://github.com/fl1X12)
+## Tech Stack
 
-## 👨‍⚖️ Faculty Supervisor
+- Frontend: Next.js 14, React 18, Tailwind CSS, JavaScript
 
-- [@Teja-Bhat](https://github.com/Teja-Bhat)
+- Backend: Node.js, Express.js, REST API, JWT Authentication
 
+- Database: MySQL
 
-## 🚀 Getting Started
+- Testing: Jest, Supertest, React Testing Library
 
-### Prerequisites
-- [List your prerequisites here]
-
-### Installation
-1. Clone the repository
-   ```bash
-   git clone https://github.com/pestechnology/PESU_RR_CSE_F_P14_A_cab_aggregator_system_Debuggers.git
-   cd PESU_RR_CSE_F_P14_A_cab_aggregator_system_Debuggers
-   ```
-
-2. Install dependencies
-   ```bash
-   # Add your installation commands here
-   ```
-
-3. Run the application
-   ```bash
-   # Add your run commands here
-   ```
-
-## 📁 Project Structure
-
-```
-PESU_RR_CSE_F_P14_A_cab_aggregator_system_Debuggers/
-├── src/                 # Source code
-├── docs/               # Documentation
-├── tests/              # Test files
-├── .github/            # GitHub workflows and templates
-├── README.md          # This file
-└── ...
-```
-
-## 🛠️ Development Guidelines
-
-### Branching Strategy
-- `main`: Production-ready code
-- `develop`: Development branch
-- `feature/*`: Feature branches
-- `bugfix/*`: Bug fix branches
-
-### Commit Messages
-Follow conventional commit format:
-- `feat:` New features
-- `fix:` Bug fixes
-- `docs:` Documentation changes
-- `style:` Code style changes
-- `refactor:` Code refactoring
-- `test:` Test-related changes
-
-### Code Review Process
-1. Create feature branch from `develop`
-2. Make changes and commit
-3. Create Pull Request to `develop`
-4. Request review from team members
-5. Merge after approval
-
-## 📚 Documentation
-
-- [API Documentation](docs/api.md)
-- [User Guide](docs/user-guide.md)
-- [Developer Guide](docs/developer-guide.md)
-
-## 🧪 Testing
-
-```bash
-# Run tests
-npm test
-
-# Run tests with coverage
-npm run test:coverage
-```
-
-## 📄 License
-
-This project is developed for educational purposes as part of the PES University UE23CS341A curriculum.
+- DevOps & Tooling: Git & GitHub, GitHub Actions, npm
 
 ---
 
-**Course:** UE23CS341A  
-**Institution:** PES University  
-**Academic Year:** 2025  
-**Semester:** 5th Sem
+## Architecture
+
+The application follows a client-server architecture:
+
+```text
+┌──────────────────────────┐
+│       Next.js Frontend   │
+│                          │
+│  React UI + Tailwind CSS │
+└────────────┬─────────────┘
+             │
+             │ REST API
+             ▼
+┌──────────────────────────┐
+│     Express.js Backend   │
+│                          │
+│ Routes → Controllers     │
+│        → Middleware      │
+│        → Sequelize ORM   │
+└────────────┬─────────────┘
+             │
+             ▼
+┌──────────────────────────┐
+│        MySQL Database    │
+│                          │
+│ Users │ Rides │ Bookings │
+└──────────────────────────┘
