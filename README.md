@@ -93,3 +93,9 @@ The application follows a client-server architecture:
 │                          │
 │ Users │ Rides │ Bookings │
 └──────────────────────────┘
+
+```
+
+# Project Status
+
+This project was developed as a full-stack software engineering project and includes a functional frontend, REST API backend, database integration, authentication, ride management, booking workflows, and automated testing.
